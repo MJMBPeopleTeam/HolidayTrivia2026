@@ -368,6 +368,13 @@ h1,h2{margin:0;font-weight:700}
 .tprize{font-family:var(--serif);font-weight:700;font-size:clamp(1.4rem,2.4vw,2.2rem);color:#fff;text-shadow:0 0 24px rgba(255,200,110,.5)}
 .howto{margin-top:10px;text-align:left;border:1px solid rgba(255,230,180,.25);border-radius:12px;padding:6px 14px;background:rgba(0,0,0,.35)}.howto p{font-size:.95rem;margin:8px 0}
 .stealth{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#bfb5a4;text-align:center;margin:6px 0 0}
+.tqside{display:flex;flex-direction:column;gap:12px;min-height:0;justify-content:center}
+.tqstats{display:flex;gap:8px;flex-wrap:wrap}
+.tqlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;overflow:auto;min-height:0;max-height:36vh;padding-right:4px}
+.tqrow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;border:1px solid rgba(255,230,180,.22);border-radius:6px;background:rgba(6,8,16,.62);padding:8px 10px;font-size:.85rem}
+.tqrow.ok{border-color:rgba(120,220,150,.65)}.tqrow.near{border-color:rgba(255,210,110,.65)}.tqrow.no{opacity:.6}
+.tqrow .n{opacity:.75;font-size:.78rem}.tqrow .p{grid-row:1/3;grid-column:2;text-align:right;font-weight:700;color:#f5d68a}.tqrow .t{color:#fff;font-weight:600;word-break:break-word}
+.tqrow .mark{grid-column:1/3;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:3px 9px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;justify-self:start;margin-top:2px}
 .locked-note{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-stretch:80%;color:#bfb5a4;margin-top:10px}
 @media (max-width:820px){.reveal{grid-template-columns:1fr}.tops{grid-template-columns:1fr}}
 
@@ -406,7 +413,7 @@ const EMOJI=["🎄","🕎","🪔","❄️","😂","😱","🔥","👏"];
 const RULES=[
  ["Your phone is your controller.","Tap the shape and colour that match your answer."],
  ["Watch the big screen.","Emoji puzzles and hints only appear up there."],
- ["Speed is everything.","15 seconds per question. Correct answers score up to 1,000 points, and faster answers score more."],
+ ["Speed is everything.","15 seconds per question. Correct answers score up to 1,000 points, and faster answers score more. One question near the end is typed instead, and close guesses count."],
  ["No take-backs.","Your first tap is final."],
  ["Spread some cheer.","Once a question’s over, tap an emoji to send it flying across the big screen."],
  ["The Sleigh Ride.","The top five face three lightning questions where you type your answers, for double points."],
@@ -428,8 +435,8 @@ const Q=[
  {t:"Diwali is best known as the festival of what?",o:["Colours","Lights","Kites","Harvest"],a:1,f:"Homes glow with diyas (small oil lamps) and fireworks. Holi is the one known as the festival of colours."},
  {t:"The kinara, the candle holder lit during Kwanzaa, holds how many candles?",o:["Five","Seven","Eight","Nine"],a:1,f:"Seven, one for each of Kwanzaa’s seven principles. The celebration was created in 1966."},
  {t:"The tradition of bringing a decorated tree indoors began in which country?",o:["England","Norway","Germany","United States"],a:2,f:"It took off in 16th-century Germany. Britain caught on after Queen Victoria and Prince Albert were pictured with one in 1848."},
- {t:"Stonehenge is famously lined up with the sunset on which day?",o:["The spring equinox","The winter solstice","Halloween","New Year’s Day"],a:1,f:"Crowds still gather there for the winter solstice, the longest night of the year."},
- {t:"In Scotland, what is Hogmanay?",o:["Christmas Eve","Burns Night","New Year’s Eve","The winter solstice"],a:2,f:"Tradition says the first person through your door after midnight should bring a gift, like shortbread or coal, for luck."},
+ {emoji:"🧝🍝🍬",t:"Name the holiday movie from the emojis.",o:["Fred Claus","Elf","Arthur Christmas","Santa Claus: The Movie"],a:1,f:"Will Ferrell plays Buddy, a human raised at the North Pole, in Elf (2003). His four main food groups: candy, candy canes, candy corn and syrup."},
+ {t:"“You’ll shoot your eye out” is the famous warning in which holiday film?",o:["Home Alone","A Christmas Story","National Lampoon’s Christmas Vacation","It’s a Wonderful Life"],a:1,f:"Ralphie just wants a Red Ryder BB gun in the 1983 film. A 24-hour marathon of it airs on US TV every Christmas."},
 
  // Act 2: Lights Up
  {t:"In Home Alone (1990), where are the McCallisters flying when they leave Kevin behind?",o:["London","Paris","Rome","Miami"],a:1,f:"They head to Paris. In Home Alone 2, the family goes to Miami while Kevin ends up in New York."},
@@ -445,25 +452,28 @@ const Q=[
  {t:"Which of these is a classic Hanukkah food, fried in oil?",o:["Challah","Hamantaschen","Matzah","Latkes"],a:3,f:"Frying in oil honours the Hanukkah miracle. Sufganiyot, jam-filled doughnuts, are another favourite."},
  {t:"During Lunar New Year, red envelopes are traditionally filled with what?",o:["Sweets","Money","Poems","Seeds"],a:1,f:"In Mandarin they’re called hongbao. The red is for luck, and the money should never include the number four."},
  {t:"Mexico’s Las Posadas, held over nine nights before Christmas, re-enacts what?",o:["The Three Kings’ journey","Mary and Joseph looking for shelter","The first snowfall","A harvest feast"],a:1,f:"Each night, a procession knocks on doors asking for lodging, before ending with a party and piñatas."},
- {t:"On St. Lucia’s Day in Sweden, a girl traditionally wears what on her head?",o:["A holly wreath","A paper crown","A crown of candles","A golden star"],a:2,f:"It falls on December 13. Saffron buns called lussekatter are part of the tradition."},
+ {t:"Who plays Scrooge in The Muppet Christmas Carol (1992)?",o:["Bill Murray","Jim Carrey","Michael Caine","Patrick Stewart"],a:2,f:"Michael Caine played Scrooge completely straight, as if the Muppets were real actors. Gonzo narrates as Charles Dickens."},
 
  // Act 4: Northern Lights
  {t:"Male reindeer shed their antlers in late autumn. So Santa’s antlered reindeer are most likely what?",o:["Male","Female","Babies","Elves in costume"],a:1,f:"Female reindeer keep their antlers through winter, so Santa’s team is most likely all female."},
  {t:"In Catalonia, children hit the Caga Tió, a smiling log, with sticks to make it do what?",o:["Sing a carol","Glow in the dark","Poop out sweets","Grant a wish"],a:2,f:"Its name roughly translates as “poop log.” Kids feed it all December, then whack it to make it deliver treats."},
  {t:"Spinning a dreidel, what happens if you land on Gimel?",o:["You win the whole pot","You win half the pot","You add to the pot","Nothing happens"],a:0,f:"Nun means nothing, Hei means half, Shin means put one in, and Gimel takes it all."},
  {t:"In 1965, “Jingle Bells” became the first song ever to be what?",o:["Played in space","Broadcast in colour","Recorded in stereo","Sung at the Olympics"],a:0,f:"Astronauts on Gemini 6 played it on a smuggled harmonica and bells, after a “sighting” of Santa."},
- {t:"In Spain, people eat twelve of what at midnight on New Year’s Eve?",o:["Olives","Almonds","Grapes","Cherries"],a:2,f:"One for each chime of the clock. Finish all twelve in time for a lucky year."},
+ {emoji:"💚😈🎄",t:"Name the holiday movie from the emojis.",o:["Krampus","Elf","Fred Claus","The Grinch"],a:3,f:"Jim Carrey played the Grinch in the 2000 live-action film. The story comes from the Dr. Seuss book first published in 1957."},
  {emoji:"🐻‍❄️🚂",t:"Name the holiday movie from the emojis.",o:["Snowpiercer","Klaus","The Polar Express","Arthur Christmas"],a:2,f:"Tom Hanks played six different characters in The Polar Express (2004)."},
 
  // Act 5: The Longest Night
  {t:"On New Year’s Eve in Japan, Buddhist temple bells are rung how many times?",o:["12","50","100","108"],a:3,f:"108 times, one for each of the earthly desires in Buddhist belief."},
- {t:"Counting every repeat, how many gifts are given in total in “The Twelve Days of Christmas”?",o:["78","144","364","365"],a:2,f:"364 gifts: one for every day of the year except one."},
- {t:"“Let It Snow! Let It Snow! Let It Snow!” was written during a heatwave in which city?",o:["Los Angeles","Miami","Phoenix","New Orleans"],a:0,f:"Sammy Cahn and Jule Styne wrote it in Hollywood in July 1945, dreaming of cooler weather."},
+ {t:"Which action classic takes place at a Christmas Eve party at Nakatomi Plaza?",o:["Lethal Weapon","Speed","Die Hard","Predator"],a:2,f:"Die Hard came out in 1988, and whether it counts as a Christmas movie is an annual argument."},
  {t:"According to Guinness World Records, what is the best-selling single of all time?",o:["Candle in the Wind 1997","Last Christmas","All I Want for Christmas Is You","White Christmas"],a:3,f:"Bing Crosby’s “White Christmas” is estimated to have sold over 50 million copies."},
  {t:"Kwanzaa begins on December 26. When does it end?",o:["December 31","January 1","January 6","January 7"],a:1,f:"It runs for seven days, with a big feast called Karamu on December 31."},
- {t:"Final question. In Home Alone, which fake gangster movie does Kevin use to scare off the pizza guy?",o:["Angels with Filthy Souls","Guns of the Gangster","The Dirty Rat","Kiss of the Mob"],a:0,f:"The film was made specially for Home Alone, and it got a sequel in Home Alone 2. Now on to the Sleigh Ride."}
+ {t:"In Home Alone, which fake gangster movie does Kevin use to scare off the pizza guy?",o:["Angels with Filthy Souls","Guns of the Gangster","The Dirty Rat","Kiss of the Mob"],a:0,f:"The film was made specially for Home Alone, and it got a sequel in Home Alone 2. One more to go, and this one you type."}
 ];
 
+const TOTAL=Q.length+1;
+// The typed question: the only one where everybody types. Close guesses and spellings earn partial or full credit.
+const TQ={t:"One last question, and this time everyone types. Name the 90s movie from the emojis.",emoji:"✋✂️❄️",acc:["Edward Scissorhands","Scissorhands","Edward Scissor Hands"],f:"Tim Burton directed Edward Scissorhands in 1990, and the snow in the film falls from Edward’s ice sculpting."};
+const TQLIMIT=25000;
 // The Sleigh Ride: top five type their answers. acc = accepted answers (small typos are allowed).
 const L=[
  {t:"What’s the name of the candle holder lit during Hanukkah?",acc:["Menorah","Hanukkiah","Chanukiah","Hanukiah","Chanukkiah"],f:"The Hanukkah version holds nine candles: eight, plus the shamash used to light the others."},
@@ -684,18 +694,28 @@ function pts(a,qi){ if(!a||a.c!==Q[qi].a) return 0; const t=Math.min(Math.max(+a
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\b(the|a|an)\b/g," ").replace(/\s+/g,"");
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
 function autoOK(txt,acc){const t=norm(txt);if(!t)return false;return acc.some(x=>{const y=norm(x);const tol=y.length>=8?2:y.length>=4?1:0;return t===y||lev(t,y)<=tol;});}
+const TI=L.length;
+function tqAuto(txt){ const t=norm(txt); if(!t) return 0; let g=0;
+  for(const x of TQ.acc){ const y=norm(x), d=lev(t,y), tol=y.length>=14?3:y.length>=8?2:1;
+    if(t===y||d<=tol||(y.length>=10&&t.includes(y))) return 1;
+    if(1-d/Math.max(t.length,y.length)>=.62) g=Math.max(g,.5); }
+  if(t.includes("scissor")||t==="edward"||t.includes("edwar")) g=Math.max(g,.5);
+  return g; }
+function tqGrade(id){ const m=marks&&marks[TI]&&marks[TI][id]; if(m===true) return 1; if(m===false) return 0; const a=typ(id,TI); return a?tqAuto(a.txt):0; }
+function tqPts(id){ const a=typ(id,TI), g=tqGrade(id); if(!a||!g) return 0; const t=Math.min(Math.max(+a.ms||0,0),TQLIMIT); return Math.round(g*1000*(1-(t/TQLIMIT)/2)); }
+const tqShown=()=>["tqreveal","five","lq","lreveal","d3","drawing","vote","dreveal","final"].includes(state.phase);
 function lOK(i,id){const m=marks&&marks[i]&&marks[i][id];if(m===true||m===false)return m;const a=typ(id,i);return a?autoOK(a.txt,L[i].acc):false;}
 function lpts(i,id){const a=typ(id,i);if(!a||!lOK(i,id))return 0;const t=Math.min(Math.max(+a.ms||0,0),LLIMIT);return Math.round(2000*(1-(t/LLIMIT)/2));}
 function revealed(){ const p=state.phase; return (p==="lobby"||p==="rules")?0:p==="question"?state.q:(p==="reveal"||p==="board")?state.q+1:Q.length; }
 function lrevealed(){ const p=state.phase; return p==="lq"?state.li:p==="lreveal"?state.li+1:(p==="final"||DRAW_PH.includes(p))?L.length:0; }
-function standings(){ const n=revealed(),ln=lrevealed(); return Object.entries(players||{}).map(([id,p])=>{let s=0,t=0;for(let i=0;i<n;i++){const a=ans(id,i),g=pts(a,i);s+=g;if(g)t+=+a.ms||0;}for(let i=0;i<ln;i++)s+=lpts(i,id);if(bonusShown())s+=bonusOf(id);return{id,name:String((p&&p.name)||"Elf"),score:s,time:t}}).sort((a,b)=>b.score-a.score||a.time-b.time||a.name.localeCompare(b.name)); }
+function standings(){ const n=revealed(),ln=lrevealed(); return Object.entries(players||{}).map(([id,p])=>{let s=0,t=0;for(let i=0;i<n;i++){const a=ans(id,i),g=pts(a,i);s+=g;if(g)t+=+a.ms||0;}for(let i=0;i<ln;i++)s+=lpts(i,id);if(tqShown())s+=tqPts(id);if(bonusShown())s+=bonusOf(id);return{id,name:String((p&&p.name)||"Elf"),score:s,time:t}}).sort((a,b)=>b.score-a.score||a.time-b.time||a.name.localeCompare(b.name)); }
 const activeIds=()=>Object.keys(players||{}).filter(id=>players[id]&&players[id].ok);
 const inIntro=()=>state.phase==="question"&&now()<state.startedAt;
 const inIntroDraw=()=>now()<state.startedAt;
 const curScene=()=>{const p=state.phase,st=state.step||0; if(p==="lobby"||p==="rules") return "lobby"; if(p==="final") return ["lobby","r3","r2","r1","r1"][st]; if(p==="five"||p==="lq"||p==="lreveal") return "a4"; if(DRAW_PH.includes(p)) return "a1"; return "a"+actOf(state.q);};
 const musicKey=()=>{const p=state.phase,st=state.step||0; if(p==="lobby"||p==="rules") return "lobby"; if(p==="final") return st>=4?"final":"reveal"; if(DRAW_PH.includes(p)) return "draw"; if(p==="five"||p==="lq"||p==="lreveal") return "sleigh-ride"; return "act"+(actOf(state.q)+1);};
 const curMood=()=>(state.phase==="lobby"||state.phase==="rules")?6:(state.phase==="five"||state.phase==="lq"||state.phase==="lreveal")?5:state.phase==="final"?4:actOf(state.q);
-const rxOpen=()=>state.rx!==false&&!["question","lq","drawing","vote"].includes(state.phase);
+const rxOpen=()=>state.rx!==false&&!["question","tq","lq","drawing","vote"].includes(state.phase);
 const W=(path,val)=>fb.D.set(fb.D.ref(fb.db,NS+path),val);
 
 function setGame(p){ state={...state,...p}; render(); W("game",state).catch(()=>{}); }
@@ -708,7 +728,9 @@ function next(){
   if(p==="lobby") setGame({phase:"rules",step:0});
   else if(p==="rules") startQ(0);
   else if(p==="question"){ if(!inIntro()) setGame({phase:"reveal"}); }
-  else if(p==="reveal"||p==="board"){ if(state.q>=Q.length-1){ const top=standings().slice(0,5).map(x=>x.id); setGame({phase:"five",fin:top}); } else startQ(state.q+1); }
+  else if(p==="reveal"||p==="board"){ if(state.q>=Q.length-1) setGame({phase:"tq",startedAt:now()+2800}); else startQ(state.q+1); }
+  else if(p==="tq"){ if(now()>=state.startedAt) setGame({phase:"tqreveal"}); }
+  else if(p==="tqreveal"){ const top=standings().slice(0,5).map(x=>x.id); setGame({phase:"five",fin:top}); }
   else if(p==="five") startL(0);
   else if(p==="lq"){ if(now()>=state.startedAt) setGame({phase:"lreveal"}); }
   else if(p==="lreveal"){ if(state.li>=L.length-1){ const top=standings().slice(0,3).map(x=>x.id); for(let i=top.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[top[i],top[j]]=[top[j],top[i]];} setGame({phase:"d3",d3:top,dp:Math.floor(Math.random()*PROMPTS.length)}); } else startL(state.li+1); }
@@ -737,9 +759,10 @@ function answer(c){
   W(`answers/${state.run}/${q}/${PID}`,{c,ms:Math.max(0,Math.round(ms))});
 }
 function submitTyped(){
-  const i=state.li, txt=(typeDraft||"").trim().slice(0,40);
-  if(state.phase!=="lq"||!isFin(PID)||typ(PID,i)||!txt) return;
-  const ms=now()-state.startedAt; if(ms>LLIMIT||ms<0) return;
+  const tq=state.phase==="tq", i=tq?TI:state.li, txt=(typeDraft||"").trim().slice(0,40);
+  if(!txt||typ(PID,i)) return;
+  if(tq){ if(!players[PID]) return; } else if(state.phase!=="lq"||!isFin(PID)) return;
+  const ms=now()-state.startedAt; if(ms>(tq?TQLIMIT:LLIMIT)||ms<0) return;
   typed={...typed,[i]:{...(typed[i]||{}),[PID]:{txt,ms}}}; render();
   W(`typed/${state.run}/${i}/${PID}`,{txt,ms:Math.max(0,Math.round(ms))});
 }
@@ -768,7 +791,7 @@ document.addEventListener("pointermove",e=>{ if(!curStroke||e.target.id!=="pad")
 document.addEventListener("pointerup",()=>{ if(curStroke){ curStroke=null; sendDraw(); } });
 function vote(i){ if(state.phase!=="vote"||!players[PID]||(votes&&votes[PID]!==undefined)||(hidden&&hidden[i])||d3List()[i]===PID) return; votes={...votes,[PID]:i}; render(); try{navigator.vibrate&&navigator.vibrate(30)}catch(x){} W(`votes/${state.run}/${PID}`,i); }
 function hideDraw(i){ W(`hidden/${state.run}/${i}`,!(hidden&&hidden[i])); }
-function toggleMark(id){ const i=state.li, cur=lOK(i,id); W(`marks/${state.run}/${i}/${id}`,!cur); }
+function toggleMark(id){ const tq=state.phase==="tqreveal", i=tq?TI:state.li, cur=tq?tqGrade(id)===1:lOK(i,id); W(`marks/${state.run}/${i}/${id}`,!cur); }
 let rxLast=0,rxN=Date.now();
 function react(e){ if(!rxOpen()||!players[PID]) return; const t=Date.now(); if(t-rxLast<700) return; rxLast=t; try{navigator.vibrate&&navigator.vibrate(15)}catch(x){} W(`reacts/${state.run}/${PID}`,{e,n:++rxN}); }
 
@@ -791,8 +814,8 @@ function fly(e,name){
 const CIRC=2*Math.PI*46;
 const ring=lim=>`<div class="ring"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="46" fill="none" stroke-width="2"/><circle class="arc" cx="50" cy="50" r="46" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="${CIRC.toFixed(1)}" stroke-dashoffset="0"/></svg><div class="num">${lim/1000}</div></div>`;
 function drawTimer(){
-  const host=ROLE==="host"&&hostOK, lq=state.phase==="lq", ph=state.phase, lim=lq?LLIMIT:ph==="drawing"?DLIMIT:ph==="vote"?VLIMIT:LIMIT;
-  if(!(ph==="question"&&!inIntro())&&!((lq||ph==="drawing")&&now()>=state.startedAt)&&ph!=="vote"){ World.urgent(false); if(host) Sound.urgent(false); return; }
+  const host=ROLE==="host"&&hostOK, lq=state.phase==="lq", ph=state.phase, lim=lq?LLIMIT:ph==="tq"?TQLIMIT:ph==="drawing"?DLIMIT:ph==="vote"?VLIMIT:LIMIT;
+  if(!(ph==="question"&&!inIntro())&&!((lq||ph==="tq"||ph==="drawing")&&now()>=state.startedAt)&&ph!=="vote"){ World.urgent(false); if(host) Sound.urgent(false); return; }
   const left=Math.max(0,lim-(now()-state.startedAt));
   const a=$(".ring .arc"),n=$(".ring .num"),r=$(".ring");
   if(a) a.style.strokeDashoffset=(CIRC*(1-left/lim)).toFixed(1);
@@ -801,13 +824,17 @@ function drawTimer(){
   World.urgent(left>0&&left<=5000); if(host) Sound.urgent(left>0&&left<=5000);
 }
 function tick(){
-  if(!["question","lq","drawing","vote"].includes(state.phase)) return;
+  if(!["question","tq","lq","drawing","vote"].includes(state.phase)) return;
   render();
   if(state.phase==="drawing"&&dirty&&Date.now()-lastSent>350){ lastSent=Date.now(); sendDraw(); }
   if(ROLE!=="host"||!hostOK) return;
   if(state.phase==="question"&&!inIntro()){
     const left=LIMIT-(now()-state.startedAt), ids=activeIds(), done=ids.filter(id=>ans(id,state.q)).length;
     if(left<=0||(ids.length>0&&done===ids.length)) setGame({phase:"reveal"});
+  }
+  if(state.phase==="tq"&&now()>=state.startedAt){
+    const left=TQLIMIT-(now()-state.startedAt), ids=activeIds(), done=ids.filter(id=>typ(id,TI)).length;
+    if(left<=0||(ids.length>0&&done===ids.length)) setGame({phase:"tqreveal"});
   }
   if(state.phase==="lq"&&now()>=state.startedAt){
     const left=LLIMIT-(now()-state.startedAt), f=finList(), done=f.filter(id=>typ(id,state.li)).length;
@@ -912,16 +939,32 @@ function hostView(){
     const deal=!rev&&now()-state.startedAt<800;
     const answersHtml=`<div class="answers ${deal?"deal":""}">${q.o.map((o,i)=>`<div class="ans a${i} ${rev?(i===q.a?"win":"dim"):""}"><span class="ltr" aria-hidden="true">${"ABCD"[i]}</span><span class="key">${KEYS[i]}</span><span>${esc(o)}</span>${rev?`<span class="n">${counts[i]}</span><span class="bar" style="transform:scaleX(${counts[i]/max})"></span>`:""}</div>`).join("")}</div>`;
     const last=state.q>=Q.length-1;
-    return `<div class="content"><div class="qtop"><div><div class="meta where">Act ${r+1}: ${ACTS[r].name} &nbsp;/&nbsp; ${state.q+1} of ${Q.length}</div><div class="qtext">${esc(q.t)}</div></div>
+    return `<div class="content"><div class="qtop"><div><div class="meta where">Act ${r+1}: ${ACTS[r].name} &nbsp;/&nbsp; ${state.q+1} of ${TOTAL}</div><div class="qtext">${esc(q.t)}</div></div>
       <div class="qside">${lateQR()}<div class="answered meta"><b>${done}/${act.length}</b>answered</div>${rev?"":ring(LIMIT)}</div></div>
       <div class="qbody ${q.emoji?"pic":""}">${panel(state.q)}${answersHtml}</div>
       ${rev?`<div class="revealbar"><div class="fact">${fastest?`<em>Fastest: ${esc(fastest.name)}, ${(fastest.ms/1000).toFixed(1)}s.</em> `:""}${esc(q.f)}</div>
-        <div class="btns">${last?"":`<button class="btn quiet" data-act="board">Leaderboard</button>`}<button class="btn" data-act="next">${last?"Reveal the Final Five":"Next question"}</button></div></div>`
+        <div class="btns">${last?"":`<button class="btn quiet" data-act="board">Leaderboard</button>`}<button class="btn" data-act="next">${last?"Last question: everyone types":"Next question"}</button></div></div>`
       :`<div class="revealbar"><span class="hint">Answer on your phone. The faster you answer, the more you score.</span><button class="btn quiet" data-act="next">End question</button></div>`}</div>`;
+  }
+  if(p==="tq"&&now()<state.startedAt) return `<div class="content bars"><div class="act"><div class="meta">One last question before the Sleigh Ride</div><h2 class="gold">Everybody types</h2><p>No multiple choice this time. Name the 90s movie from the emojis on your phone, where close guesses and creative spellings count. Faster and closer scores more.</p></div></div>`;
+  if(p==="tq"||p==="tqreveal"){
+    const rv=p==="tqreveal", act=activeIds(), done=act.filter(id=>typ(id,TI)).length;
+    const rows=rv?ids.filter(id=>players[id]).map(id=>({id,name:String(players[id].name||"Elf"),a:typ(id,TI),g:tqGrade(id),pt:tqPts(id)})).sort((x,y)=>y.pt-x.pt||((x.a?+x.a.ms:1e9)-(y.a?+y.a.ms:1e9))):[];
+    const nFull=rows.filter(x=>x.g===1).length, nNear=rows.filter(x=>x.g>0&&x.g<1).length, nMiss=rows.length-nFull-nNear;
+    const fast=rows.filter(x=>x.g===1&&x.a).sort((x,y)=>x.a.ms-y.a.ms)[0];
+    return `<div class="content"><div class="qtop"><div><div class="meta where">Act 5: The Longest Night &nbsp;/&nbsp; ${TOTAL} of ${TOTAL} &nbsp;/&nbsp; everyone types</div><div class="qtext">${esc(TQ.t)}</div></div>
+      <div class="qside">${lateQR()}<div class="answered meta"><b>${done}/${act.length}</b>typed</div>${rv?"":ring(TQLIMIT)}</div></div>
+      <div class="qbody pic"><div class="panel emoji" role="img" aria-label="Emoji clue">${TQ.emoji}</div>
+        <div class="tqside">${rv?`<div><div class="meta">The answer</div><div class="bigans gold">${esc(TQ.acc[0])}</div></div>
+          <div class="tqstats"><span class="chip">${nFull} nailed it</span><span class="chip">${nNear} so close</span><span class="chip">${nMiss} missed</span></div>
+          <div class="tqlist">${rows.map(x=>`<div class="tqrow ${x.g===1?"ok":x.g>0?"near":"no"}"><span class="n">${esc(x.name)}</span><span class="p">+${x.pt.toLocaleString()}</span><span class="t">${x.a?esc(x.a.txt):"<i style='opacity:.5'>No answer</i>"}</span>${x.a?`<button class="mark" data-mark="${esc(x.id)}" title="Override the auto-marking">${x.g===1?"Mark wrong":"Mark right"}</button>`:""}</div>`).join("")}</div>`
+          :`<div class="hint" style="font-size:clamp(1.1rem,1.8vw,1.7rem);line-height:1.4">Type your guess on your phone.<br>Close guesses and spellings count. Faster and closer scores more.</div>`}</div></div>
+      ${rv?`<div class="revealbar"><div class="fact">${fast?`<em>Fastest: ${esc(fast.name)}, ${(fast.a.ms/1000).toFixed(1)}s.</em> `:""}${esc(TQ.f)}</div><button class="btn" data-act="next">Reveal the Final Five</button></div>`
+        :`<div class="revealbar"><span class="hint">Everyone types on their phone.</span><button class="btn quiet" data-act="next">End question</button></div>`}</div>`;
   }
   if(p==="board"){
     const s=standings().slice(0,5);
-    return `<div class="content"><div class="headrow"><h2 class="gold">Top of the list</h2><span class="meta">After ${state.q+1} of ${Q.length}</span></div>
+    return `<div class="content"><div class="headrow"><h2 class="gold">Top of the list</h2><span class="meta">After ${state.q+1} of ${TOTAL}</span></div>
       <div class="board">${s.map((x,i)=>`<div class="row" style="animation-delay:${i*110}ms"><span class="rk">${i+1}</span><span>${esc(x.name)}</span><span class="pts">${x.score.toLocaleString()}</span></div>`).join("")}</div>
       <div class="btns" style="justify-content:flex-end"><button class="btn" data-act="next">Next question</button></div></div>`;
   }
@@ -1000,13 +1043,26 @@ function phoneView(){
     const a=ans(PID,state.q);
     if(a) return wrap(`<div class="center"><div class="ans a${a.c}" style="width:96px;height:96px;justify-content:center;flex:none;padding:0"><span class="key" style="width:54px">${KEYS[a.c]}</span></div><div class="big">Locked in</div><div class="chip">${(a.ms/1000).toFixed(1)}s</div><div class="locked-note">Emojis unlock when the question ends</div></div>${foot}`);
     if(now()-state.startedAt>LIMIT) return wrap(`<div class="center"><div class="big">Time’s up</div></div>${foot}`);
-    return wrap(`<div class="ptop"><div><div class="meta">${state.q+1} of ${Q.length}</div><div class="qtext">${esc(q.t)}</div>${q.emoji?`<div class="chip lookup">👀 Look at the big screen</div>`:""}</div>${ring(LIMIT)}</div>
+    return wrap(`<div class="ptop"><div><div class="meta">${state.q+1} of ${TOTAL}</div><div class="qtext">${esc(q.t)}</div>${q.emoji?`<div class="chip lookup">👀 Look at the big screen</div>`:""}</div>${ring(LIMIT)}</div>
       <div class="answers ${now()-state.startedAt<800?"deal":""}">${q.o.map((o,i)=>`<button class="ans a${i}" data-ans="${i}"><span class="ltr" aria-hidden="true">${"ABCD"[i]}</span><span class="key">${KEYS[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>${foot}`);
   }
   if(p==="reveal"||p==="board"){
     const a=ans(PID,state.q), got=pts(a,state.q);
     const head=!a?`<div class="big">Too slow</div>`:got?`<div class="big good">Correct</div><div class="chip">+${got} pts, ${(a.ms/1000).toFixed(1)}s</div>`:`<div class="big badc">Not quite</div>`;
     return wrap(`<div class="center">${head}<p style="margin:8px 0 0">Answer: <b>${esc(q.o[q.a])}</b></p><div class="chip">#${me+1} of ${s.length}</div>${tray()}</div>${foot}`);
+  }
+  if(p==="tq"){
+    const a=typ(PID,TI);
+    if(now()<state.startedAt) return wrap(`<div class="center"><div class="meta">One last question</div><div class="big gold">Everybody types</div><p>Look at the big screen. Close guesses and spellings count.</p></div>${foot}`);
+    if(a) return wrap(`<div class="center"><div class="big">Locked in</div><div class="chip">“${esc(a.txt)}”</div><p>${(a.ms/1000).toFixed(1)}s</p><div class="locked-note">Emojis unlock when the question ends</div></div>${foot}`);
+    if(now()-state.startedAt>TQLIMIT) return wrap(`<div class="center"><div class="big">Time’s up</div></div>${foot}`);
+    return wrap(`<div class="ptop"><div><div class="meta">${TOTAL} of ${TOTAL}</div><div class="qtext">${esc(TQ.t)}</div><div class="chip lookup">👀 Look at the big screen</div></div>${ring(TQLIMIT)}</div>
+      <form data-type style="display:flex;flex-direction:column;gap:10px;margin-top:auto"><input id="tin" class="tin" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the movie" aria-label="Your answer" value=""><button class="btn" type="submit">Lock it in</button></form>${foot}`);
+  }
+  if(p==="tqreveal"){
+    const a=typ(PID,TI), g=tqGrade(PID), got=tqPts(PID);
+    const head=!a?`<div class="big">Too slow</div>`:g===1?`<div class="big good">Correct</div><div class="chip">+${got.toLocaleString()} pts</div>`:g>0?`<div class="big gold">So close</div><div class="chip">+${got.toLocaleString()} pts</div>`:`<div class="big badc">Not quite</div>`;
+    return wrap(`<div class="center">${head}<p style="margin:8px 0 0">Answer: <b>${esc(TQ.acc[0])}</b></p><div class="chip">#${me+1} of ${s.length}</div>${tray()}</div>${foot}`);
   }
   const fin=isFin(PID);
   if(p==="five") return wrap(`<div class="center">${fin?`<div class="meta">You made it</div><div class="big gold">The Final Five</div><p style="font-size:1.1rem">Get your thumbs ready. You’ll type your answers, and every point is doubled.</p>`:`<div class="meta">The lightning round</div><div class="big gold">The Sleigh Ride</div><p>The top five battle for the title. Cheer them on.</p>${tray("Cheer them on")}`}</div>${foot}`);
@@ -1055,7 +1111,7 @@ function phoneView(){
 
 /* ================= render ================= */
 function render(){
-  { const tk=state.phase==="lq"?state.run+":"+state.li:""; if(tk!==typeKey){ typeKey=tk; typeDraft=""; } }
+  { const tk=state.phase==="lq"?state.run+":"+state.li:state.phase==="tq"?state.run+":tq":""; if(tk!==typeKey){ typeKey=tk; typeDraft=""; } }
   let html=`<div class="stage">${ROLE==="host"?(hostOK?hostView():gateView()):phoneView()}</div>`;
   if(fb&&!connected) html+=`<div class="status chip">Reconnecting…</div>`;
   if(state.phase==="drawing"&&prevPhase!=="drawing"){ myStrokes=[]; curStroke=null; dirty=false; }
@@ -1067,7 +1123,8 @@ function render(){
     const ev=state.phase+":"+state.q+":"+state.li+":"+(inIntro()?"i":"")+":"+(state.step||0);
     if(ev!==lastEv){
       if(state.phase==="question"&&inIntro()) Sound.stinger();
-      if(state.phase==="reveal"||state.phase==="lreveal") Sound.reveal();
+      if(state.phase==="reveal"||state.phase==="lreveal"||state.phase==="tqreveal") Sound.reveal();
+      if(state.phase==="tq"&&inIntroDraw()) Sound.stinger();
       if(state.phase==="five"||state.phase==="d3") Sound.fanfare();
       if(state.phase==="drawing"&&inIntroDraw()) Sound.stinger();
       if(state.phase==="dreveal") Sound.pop();
