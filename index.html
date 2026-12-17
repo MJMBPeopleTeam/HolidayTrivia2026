@@ -366,6 +366,8 @@ h1,h2{margin:0;font-weight:700}
 .tname{font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:clamp(1.8rem,3.4vw,3.4rem);line-height:.95;color:#fff;word-break:break-word}
 .t1 .tname{font-family:var(--serif);text-transform:none;font-size:clamp(2.6rem,5.4vw,5.4rem)}
 .tprize{font-family:var(--serif);font-weight:700;font-size:clamp(1.4rem,2.4vw,2.2rem);color:#fff;text-shadow:0 0 24px rgba(255,200,110,.5)}
+.howto{margin-top:10px;text-align:left;border:1px solid rgba(255,230,180,.25);border-radius:12px;padding:6px 14px;background:rgba(0,0,0,.35)}.howto p{font-size:.95rem;margin:8px 0}
+.stealth{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#bfb5a4;text-align:center;margin:6px 0 0}
 .locked-note{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-stretch:80%;color:#bfb5a4;margin-top:10px}
 @media (max-width:820px){.reveal{grid-template-columns:1fr}.tops{grid-template-columns:1fr}}
 
@@ -408,7 +410,7 @@ const RULES=[
  ["No take-backs.","Your first tap is final."],
  ["Spread some cheer.","Once a question’s over, tap an emoji to send it flying across the big screen."],
  ["The Sleigh Ride.","The top five face three lightning questions where you type your answers, for double points."],
- ["The Final Three.","Three mystery artists from the top of the leaderboard get 30 seconds to draw. Everyone votes, and the votes share a 3,000-point bonus."],
+ ["The Final Three.","After the Sleigh Ride, the top three players are secretly chosen to draw for 30 seconds. Everyone else watches the big screen, then votes. The votes share a 3,000-point bonus."],
  ["No googling.","We’ll know."]
 ];
 const ACTS=[
@@ -671,7 +673,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const PID=store.get("hx-pid")||(()=>{const v=Math.random().toString(36).slice(2,12);store.set("hx-pid",v);return v})();
-let nameDraft=store.get("hx-name")||"", typeDraft="";
+let nameDraft=store.get("hx-name")||"", typeDraft="", typeKey="";
 const ans=(id,q)=>{const r=answers&&answers[q];return r?r[id]:undefined};
 const typ=(id,i)=>{const r=typed&&typed[i];return r?r[id]:undefined};
 const finList=()=>Array.isArray(state.fin)?state.fin:Object.values(state.fin||{});
@@ -946,7 +948,7 @@ function hostView(){
   if(DRAW_PH.includes(p)){
     const a=d3List().filter(id=>players[id]), pr=PROMPTS[state.dp||0]||PROMPTS[0], L3="ABC";
     if(p==="d3") return `<div class="content"><div class="act" style="flex:0;padding-top:3vh"><div class="meta">The final round</div><h2 class="gold">The Final Three</h2>
-      <p style="max-width:52ch;font-size:clamp(1.05rem,1.7vw,1.6rem)">Three mystery artists from the top of the leaderboard. Nobody knows who they are, not even them, until a canvas appears on their phone.</p></div>
+      <p style="max-width:52ch;font-size:clamp(1.05rem,1.7vw,1.6rem)">The top three from the leaderboard, picked in secret. Nobody knows who they are until a sketchpad appears on their phone. Everyone else: phones down, eyes on this screen.</p></div>
       <div class="prompt"><span class="meta">Tonight’s prompt</span><b>${esc(pr)}</b></div>
       <div class="gallery mystery">${["A","B","C"].map((l,i)=>`<div class="art" style="animation:fadein .6s ${i*.15}s both"><div class="paper"><div class="removed q">?</div><span class="lbl">${l}</span></div></div>`).join("")}</div>
       <div class="btns" style="justify-content:flex-end;margin-top:auto"><button class="btn" data-act="next">Draw now</button></div></div>`;
@@ -957,7 +959,7 @@ function hostView(){
       <div class="qside">${p==="vote"?`<div class="answered meta"><b>${voted}/${voters.length}</b>voted</div>`:""}${(p==="drawing"&&!wait)||p==="vote"?ring(p==="vote"?VLIMIT:DLIMIT):""}</div></div>
       <div class="gallery">${a.map((id,i)=>{const hid=hidden&&hidden[i];return `<div class="art ${rv&&tot&&c[i]===mx?"top":""}"><div class="paper">${hid?`<div class="removed">Removed by the host</div>`:`<canvas data-draw="${esc(id)}"></canvas>`}<span class="lbl">${L3[i]}</span></div>
         ${rv?`<div class="vbar"><span style="transform:scaleX(${tot?c[i]/tot:0})"></span></div><div class="vnum">${c[i]} vote${c[i]===1?"":"s"} &nbsp;/&nbsp; +${bonusOf(id).toLocaleString()} pts</div>`:p==="vote"?`<button class="hide" data-hide="${i}">${hid?"Show":"Hide"}</button>`:""}</div>`;}).join("")}</div>
-      ${rv?`<div class="btns" style="justify-content:flex-end"><button class="btn" data-act="next">Reveal the winners</button></div>`:`<div class="revealbar"><span class="hint">${p==="vote"?"Vote on your phone. Our three artists stay anonymous.":"Three mystery artists, drawing live."}</span><button class="btn quiet" data-act="next">${p==="vote"?"Close voting":"Stop drawing"}</button></div>`}</div>`;
+      ${rv?`<div class="btns" style="justify-content:flex-end"><button class="btn" data-act="next">Reveal the winners</button></div>`:`<div class="revealbar"><span class="hint">${p==="vote"?"Vote on your phone. Our three artists stay anonymous.":"The top three are drawing on their phones. Everyone else, eyes on this screen."}</span><button class="btn quiet" data-act="next">${p==="vote"?"Close voting":"Stop drawing"}</button></div>`}</div>`;
   }
   const step=state.step||0;
   if(step===0) return `<div class="content"><div class="act"><div class="meta">The night is almost over</div><h2 class="gold">The results are in</h2><p>Three of you are about to go home with a little something extra.</p></div><div class="btns" style="justify-content:flex-end"><button class="btn" data-act="next">Reveal third place</button></div></div>`;
@@ -1016,7 +1018,7 @@ function phoneView(){
     if(wait) return wrap(`<div class="center"><div class="big gold">Get ready</div></div>${foot}`);
     if(now()-state.startedAt>LLIMIT) return wrap(`<div class="center"><div class="big">Time’s up</div></div>${foot}`);
     return wrap(`<div class="ptop"><div><div class="meta">Sleigh Ride ${state.li+1} of ${L.length}</div><div class="qtext">${esc(lq.t)}</div></div>${ring(LLIMIT)}</div>
-      <form data-type style="display:flex;flex-direction:column;gap:10px;margin-top:auto"><input id="tin" class="tin" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" aria-label="Your answer" value="${esc(typeDraft)}"><button class="btn" type="submit">Lock it in</button></form>${foot}`);
+      <form data-type style="display:flex;flex-direction:column;gap:10px;margin-top:auto"><input id="tin" class="tin" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" aria-label="Your answer" value=""><button class="btn" type="submit">Lock it in</button></form>${foot}`);
   }
   if(p==="lreveal"){
     const lq=L[state.li];
@@ -1026,13 +1028,14 @@ function phoneView(){
   }
   if(DRAW_PH.includes(p)){
     const a=d3List(), art=isArtist(PID), pr=PROMPTS[state.dp||0]||PROMPTS[0], i=a.indexOf(PID);
-    if(p==="d3") return wrap(`<div class="center"><div class="meta">The final round</div><div class="big gold">The Final Three</div><p>Three mystery artists are about to be picked from the top of the leaderboard. Could it be you?</p><div class="prompt sm"><b>${esc(pr)}</b></div><p>Then everyone votes for their favourite.</p>${tray("Cheer them on")}</div>${foot}`);
+    if(p==="d3") return wrap(`<div class="center"><div class="meta">The final round</div><div class="big gold">The Final Three</div><p>The three players leading after the Sleigh Ride have been secretly chosen to draw. If a sketchpad appears on your phone, it’s you.</p><div class="prompt sm"><b>${esc(pr)}</b></div><div class="howto"><p><b>If you’re chosen:</b> play it cool. Keep your phone low and don’t give it away.</p><p><b>If you’re not:</b> phones down and eyes on the big screen. The drawings appear there live, then everyone votes for their favourite.</p></div>${tray("Cheer them on")}</div>${foot}`);
     if(p==="drawing"){
-      if(!art) return wrap(`<div class="center"><div class="meta">Not you this time</div><div class="big gold">Three mystery artists are drawing</div><div class="prompt sm"><b>${esc(pr)}</b></div><p>Watch the big screen. Voting opens next.</p></div>${foot}`);
-      if(now()<state.startedAt) return wrap(`<div class="center"><div class="meta">Shh, keep it secret</div><div class="big gold">You’ve been chosen</div><p style="font-size:1.1rem">Get ready to draw:</p><div class="prompt sm"><b>${esc(pr)}</b></div></div>${foot}`);
+      if(!art) return wrap(`<div class="center"><div class="meta">Not you this time</div><div class="big gold">Eyes on the big screen</div><div class="prompt sm"><b>${esc(pr)}</b></div><p>The top three from the leaderboard are drawing right now, and the drawings appear on the big screen. Put your phone down, watch the screen, and don’t go looking for who it is. Voting opens next.</p></div>${foot}`);
+      if(now()<state.startedAt) return wrap(`<div class="center"><div class="meta">Shh, keep it secret</div><div class="big gold">You’ve been chosen</div><p style="font-size:1.05rem">You’re in the top three after the Sleigh Ride. Get ready to draw:</p><div class="prompt sm"><b>${esc(pr)}</b></div><p style="font-size:1rem">Keep it a secret. Hold your phone low, stay poker-faced, and don’t tell anyone. Everyone else is watching the big screen.</p></div>${foot}`);
       if(now()-state.startedAt>DLIMIT) return wrap(`<div class="center"><div class="big">Pencils down</div><p>Nice work. Voting is about to open.</p></div>${foot}`);
       return wrap(`<div class="ptop"><div><div class="meta">Draw</div><div class="qtext">${esc(pr)}</div></div>${ring(DLIMIT)}</div>
         <canvas id="pad" class="pad"></canvas>
+        <p class="stealth">Poker face. Nobody knows it’s you.</p>
         <div class="tools">${PALETTE.map(c=>`<button class="sw ${c===padColor?"on":""}" data-color="${c}" style="background:${c}" aria-label="Pick colour"></button>`).join("")}<button class="clr" data-clear>Clear</button></div>${foot}`);
     }
     if(p==="vote"){
@@ -1052,6 +1055,7 @@ function phoneView(){
 
 /* ================= render ================= */
 function render(){
+  { const tk=state.phase==="lq"?state.run+":"+state.li:""; if(tk!==typeKey){ typeKey=tk; typeDraft=""; } }
   let html=`<div class="stage">${ROLE==="host"?(hostOK?hostView():gateView()):phoneView()}</div>`;
   if(fb&&!connected) html+=`<div class="status chip">Reconnecting…</div>`;
   if(state.phase==="drawing"&&prevPhase!=="drawing"){ myStrokes=[]; curStroke=null; dirty=false; }
@@ -1074,6 +1078,7 @@ function render(){
   if(html!==lastHtml){
     const ae=document.activeElement, f=ae&&["nm","pw","tin"].includes(ae.id)?ae.id:null;
     lastHtml=html; $("#app").innerHTML=html;
+    const ti=$("#tin"); if(ti) ti.value=typeDraft;
     const el=f&&$("#"+f); if(el){ el.focus(); try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){} }
     if(DRAW_PH.includes(state.phase)) paintAll();
   }
